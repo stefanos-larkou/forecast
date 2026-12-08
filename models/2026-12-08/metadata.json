@@ -1,0 +1,101 @@
+{
+    "version": "2026-12-08",
+    "format": 2,
+    "trained_at": "2026-12-08T04:45:59.851864+00:00",
+    "commit": "bfd9cdfa27aa11b22b1b7c8206d0ac8940277ca7",
+    "training_window": {
+        "from": "2025-12-02T00:00:00+00:00",
+        "to": "2026-12-01T23:00:00+00:00"
+    },
+    "rows": {
+        "temperature_2m": 52371,
+        "relative_humidity_2m": 52431,
+        "wind_speed_10m": 52560,
+        "cloud_cover": 52126,
+        "precipitation": 52354,
+        "rain_amount": 4766
+    },
+    "features": [
+        "gfs_seamless",
+        "ecmwf_ifs025",
+        "icon_seamless",
+        "gfs_seamless_trailing_bias",
+        "ecmwf_ifs025_trailing_bias",
+        "icon_seamless_trailing_bias",
+        "spread",
+        "lead_hours",
+        "hour_sin",
+        "hour_cos",
+        "day_sin",
+        "day_cos"
+    ],
+    "hyperparameters": {
+        "tree_max_depth": 3,
+        "min_leaf_rows": 100,
+        "boosting_rounds": 200,
+        "learning_rate": 0.1,
+        "training_window_months": 12,
+        "lower_quantile": 0.05,
+        "upper_quantile": 0.95,
+        "calibration_months": 3,
+        "wet_hour_mm": 0.1
+    },
+    "quantile_training_window": {
+        "from": "2025-09-02T00:00:00+00:00",
+        "to": "2026-09-01T23:00:00+00:00"
+    },
+    "calibration_window": {
+        "from": "2026-09-02T00:00:00+00:00",
+        "to": "2026-12-01T23:00:00+00:00"
+    },
+    "conformal_margins": {
+        "temperature_2m": {
+            "24": 0.22709292196001707,
+            "48": 0.2082209447968837,
+            "72": 0.2245637321370919,
+            "96": 0.2647635929671377,
+            "120": 0.1321794245710537,
+            "144": 0.2980070048583969
+        },
+        "relative_humidity_2m": {
+            "24": 1.4722083574275011,
+            "48": 1.1409470637373276,
+            "72": 1.4550946041166863,
+            "96": 1.5685433517511278,
+            "120": 1.5686221160673686,
+            "144": 2.0797680801140626
+        },
+        "wind_speed_10m": {
+            "24": 1.0613657506644856,
+            "48": 1.1854486770974497,
+            "72": 1.363295360112211,
+            "96": 1.3279072724513634,
+            "120": 1.5843817855324849,
+            "144": 1.7563224718883208
+        },
+        "cloud_cover": {
+            "24": -1.9597441968486997e-09,
+            "48": 0.09598461832044514,
+            "72": -1.9597441968486997e-09,
+            "96": 0.6041302117762033,
+            "120": 1.2214803931693439,
+            "144": 2.453446360594242
+        }
+    },
+    "backtest": {
+        "until": "2026-12-01T23:00:00+00:00",
+        "mae": {
+            "cloud_cover": 17.09260597139649,
+            "relative_humidity_2m": 5.700477293886006,
+            "temperature_2m": 0.8340410367672412,
+            "wind_speed_10m": 3.340329813093917
+        },
+        "forecasts": {
+            "cloud_cover": 91366,
+            "relative_humidity_2m": 91671,
+            "temperature_2m": 91611,
+            "wind_speed_10m": 91800
+        }
+    },
+    "promoted": true
+}
